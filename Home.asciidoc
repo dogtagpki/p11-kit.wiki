@@ -1,23 +1,31 @@
-= Adding p11-kit Module into NSS Database =
+= Adding p11-kit-trust Module =
 
 To add `p11-kit-trust` module into an NSS database:
 
 ----
-$ modutil -dbdir nssdb -add p11-kit-trust -libfile /usr/lib64/pkcs11/p11-kit-trust.so
+$ echo | modutil -dbdir nssdb -add p11-kit-trust -libfile /usr/lib64/pkcs11/p11-kit-trust.so -force
+----
 
-WARNING: Performing this operation while the browser is running could cause
-corruption of your security databases. If the browser is currently running,
-you should exit browser before continuing this operation. Type 
-'q <enter>' to abort, or <enter> to continue: 
+= Verifying p11-kit-trust Module =
 
+----
+$ modutil -dbdir nssdb -list
+...
+  2. p11-kit-trust
+	library name: /usr/lib64/pkcs11/p11-kit-trust.so
+	   uri: pkcs11:library-manufacturer=PKCS%2311%20Kit;library-description=PKCS%2311%20Kit%20Trust%20Module;library-version=0.25
+	 slots: 2 slots attached
+	status: loaded
 
-WARNING: Manually adding a module while p11-kit is enabled could cause
-duplicate module registration in your security database. It is suggested 
-to configure the module through p11-kit configuration file instead.
+	 slot: /etc/pki/ca-trust/source
+	token: System Trust
+	  uri: pkcs11:token=System%20Trust;manufacturer=PKCS%2311%20Kit;serial=1;model=p11-kit-trust
 
-Type 'q <enter>' to abort, or <enter> to continue: 
+	 slot: /usr/share/pki/ca-trust-source
+	token: Default Trust
+	  uri: pkcs11:token=Default%20Trust;manufacturer=PKCS%2311%20Kit;serial=1;model=p11-kit-trust
 
-Module "p11-kit-trust" added to database.
+...
 ----
 
 Verify with this command:
@@ -37,8 +45,12 @@ Default Trust:AC1 RAIZ MTIN                                  ,,C
 ...
 ----
 
-= Removing p11-kit Module from NSS Database =
+= Removing p11-kit-trust Module =
 
 ----
-$ modutil -dbdir nssdb -delete p11-kit-trust
+$ modutil -dbdir nssdb -delete p11-kit-trust -force
 ----
+
+= See Also =
+
+* link:https://p11-glue.github.io/p11-glue/p11-kit/manual/[p11-kit Manual]
