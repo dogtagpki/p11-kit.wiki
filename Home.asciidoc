@@ -1,3 +1,5 @@
+= Adding p11-kit Module into NSS Database =
+
 To add `p11-kit-trust` module into an NSS database:
 
 ----
@@ -33,4 +35,10 @@ Default Trust:A-Trust-Root-05                                ,,C
 Default Trust:A-Trust-nQual-03                               ,,C  
 Default Trust:AC1 RAIZ MTIN                                  ,,C  
 ...
+----
+
+= Removing p11-kit Module from NSS Database =
+
+----
+$ modutil -dbdir nssdb -delete p11-kit-trust
 ----
